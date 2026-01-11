@@ -1,0 +1,2548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitTrack - Mobile Fitness Tracker</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #4a6fa5;
+            --secondary: #166088;
+            --accent: #49dcb1;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --danger: #e76f51;
+            --success: #2a9d8f;
+            --warning: #e9c46a;
+        }
+        
+        body {
+            background-color: #f5f7fb;
+            color: var(--dark);
+            max-width: 500px;
+            margin: 0 auto;
+            padding-bottom: 80px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.05);
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        /* Login/Register Screens */
+        .auth-screen {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+            color: white;
+        }
+        
+        .auth-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            color: var(--dark);
+        }
+        
+        .auth-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .auth-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .auth-logo i {
+            color: var(--accent);
+        }
+        
+        .auth-subtitle {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .auth-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .auth-input-group {
+            position: relative;
+        }
+        
+        .auth-input-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #555;
+        }
+        
+        .auth-input-group input, 
+        .auth-input-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+        
+        .auth-input-group input:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+        
+        .auth-btn {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        
+        .auth-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+        
+        .auth-switch {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        
+        .auth-switch a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        .auth-switch a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Profile Section */
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+        }
+        
+        .profile-avatar {
+            width: 60px;
+            height: 60px;
+            background-color: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+        
+        .profile-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+        
+        .profile-info p {
+            opacity: 0.9;
+            font-size: 0.9rem;
+        }
+        
+        .profile-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            padding: 15px;
+            background-color: white;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .profile-stat {
+            text-align: center;
+        }
+        
+        .profile-stat-value {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .profile-stat-label {
+            font-size: 0.8rem;
+            color: #666;
+        }
+        
+        header {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 20px 15px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .logo i {
+            color: var(--accent);
+        }
+        
+        .header-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+        }
+        
+        .date-display {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .logout-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        .nav-tabs {
+            display: flex;
+            background-color: white;
+            border-bottom: 1px solid #eaeaea;
+            position: sticky;
+            top: 86px;
+            z-index: 99;
+        }
+        
+        .tab {
+            flex: 1;
+            text-align: center;
+            padding: 15px 5px;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .tab.active {
+            color: var(--primary);
+            border-bottom: 3px solid var(--accent);
+        }
+        
+        .tab i {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 1.2rem;
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 20px 15px;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border: 1px solid #f0f0f0;
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--secondary);
+        }
+        
+        .progress-container {
+            margin: 15px 0;
+        }
+        
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+        
+        .progress-bar {
+            height: 12px;
+            background-color: #e9ecef;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(to right, var(--accent), var(--success));
+            border-radius: 6px;
+            transition: width 0.5s ease;
+        }
+        
+        .calories-display {
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .calorie-item {
+            flex: 1;
+        }
+        
+        .calorie-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .calorie-label {
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .water-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+        }
+        
+        .water-glass {
+            width: 50px;
+            height: 70px;
+            background-color: #e3f2fd;
+            border-radius: 0 0 10px 10px;
+            position: relative;
+            border: 2px solid #bbdefb;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .water-fill {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            background-color: #4fc3f7;
+            border-radius: 0 0 8px 8px;
+            transition: height 0.3s;
+        }
+        
+        .log-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group label {
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #555;
+        }
+        
+        input, select {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        
+        .btn {
+            padding: 12px 20px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+        
+        .btn-add {
+            background: linear-gradient(to right, var(--success), #1b998b);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(to right, var(--danger), #d65c40);
+        }
+        
+        .log-list {
+            margin-top: 20px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .log-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            background-color: #fafafa;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+        
+        .log-item:last-child {
+            border-bottom: none;
+        }
+        
+        .log-info {
+            flex: 1;
+        }
+        
+        .log-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .log-details {
+            font-size: 0.9rem;
+            color: #666;
+            display: flex;
+            gap: 15px;
+        }
+        
+        .log-calories {
+            color: var(--danger);
+            font-weight: 600;
+        }
+        
+        .log-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .icon-btn {
+            background: none;
+            border: none;
+            color: #999;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .icon-btn:hover {
+            color: var(--primary);
+        }
+        
+        .delete-btn:hover {
+            color: var(--danger);
+        }
+        
+        .summary-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .stat-item {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            border-left: 4px solid var(--accent);
+        }
+        
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 0.85rem;
+            color: #666;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #999;
+        }
+        
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+        
+        footer {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            max-width: 500px;
+            background: white;
+            padding: 15px;
+            text-align: center;
+            border-top: 1px solid #eaeaea;
+            z-index: 100;
+        }
+        
+        .quick-add {
+            display: flex;
+            justify-content: space-around;
+        }
+        
+        .quick-btn {
+            background: white;
+            border: 1px solid #eaeaea;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+        
+        .quick-btn:hover {
+            transform: translateY(-5px);
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .profile-tab {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .profile-section {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        
+        .profile-section h3 {
+            color: var(--secondary);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .profile-field {
+            margin-bottom: 15px;
+        }
+        
+        .profile-field label {
+            display: block;
+            font-weight: 600;
+            color: #555;
+            margin-bottom: 5px;
+        }
+        
+        .profile-field span {
+            display: block;
+            padding: 10px 15px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            color: #333;
+        }
+        
+        .edit-profile-btn {
+            width: 100%;
+            margin-top: 10px;
+        }
+        
+        /* NUTRI SCAN AI STYLES - ADDED */
+        .nutri-scan-section {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border: 1px solid #f0f0f0;
+        }
+        
+        .nutri-scan-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .nutri-scan-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--secondary);
+        }
+        
+        .ai-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .scan-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .scan-option-btn {
+            background: #f8f9fa;
+            border: 2px solid #eaeaea;
+            border-radius: 10px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .scan-option-btn:hover {
+            border-color: var(--primary);
+            background: #f0f7ff;
+            transform: translateY(-2px);
+        }
+        
+        .scan-option-icon {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+        
+        .scan-option-label {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--dark);
+        }
+        
+        .scan-option-desc {
+            font-size: 0.75rem;
+            color: #666;
+            margin-top: 3px;
+        }
+        
+        .scan-preview {
+            background: #f8f9fa;
+            border: 2px dashed #ddd;
+            border-radius: 12px;
+            height: 150px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .scan-preview:hover {
+            border-color: var(--primary);
+            background: #f0f7ff;
+        }
+        
+        .scan-preview i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .scan-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .scan-results {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            display: none;
+        }
+        
+        .scan-results.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        .scanned-food-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .scan-confidence {
+            display: inline-block;
+            background: #e8f5e9;
+            color: var(--success);
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .nutrition-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .nutrition-item {
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .nutrition-value {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .nutrition-label {
+            font-size: 0.75rem;
+            color: #666;
+            margin-top: 3px;
+        }
+        
+        .scan-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .scan-loading {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+        }
+        
+        .scan-loading.active {
+            display: flex;
+        }
+        
+        .loading-spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 15px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .food-suggestions {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .food-suggestion {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid #eee;
+        }
+        
+        .food-suggestion:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        .suggestion-icon {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+            color: var(--primary);
+        }
+        
+        .food-suggestion:hover .suggestion-icon {
+            color: white;
+        }
+        
+        .suggestion-name {
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .suggestion-calories {
+            font-size: 0.7rem;
+            color: #666;
+            margin-top: 3px;
+        }
+        
+        .food-suggestion:hover .suggestion-calories {
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .camera-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .camera-modal.active {
+            display: flex;
+        }
+        
+        .camera-container {
+            width: 90%;
+            max-width: 400px;
+            background: black;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .camera-video {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+        
+        .camera-controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 20px;
+            background: #222;
+        }
+        
+        .camera-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: white;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: #333;
+        }
+        
+        .close-camera {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+        
+        .ai-scanned-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-size: 0.65rem;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+        
+        @media (max-width: 500px) {
+            body {
+                box-shadow: none;
+            }
+            
+            .tab {
+                font-size: 0.75rem;
+                padding: 12px 2px;
+            }
+            
+            .tab i {
+                font-size: 1rem;
+            }
+            
+            .card {
+                padding: 15px;
+            }
+            
+            .auth-container {
+                padding: 20px;
+            }
+            
+            .scan-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .food-suggestions {
+                grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="auth-screen">
+        <div class="auth-container">
+            <div class="auth-header">
+                <div class="auth-logo">
+                    <i class="fas fa-heartbeat"></i>
+                    <span>FitTrack</span>
+                </div>
+                <p class="auth-subtitle">Log in to your fitness account</p>
+            </div>
+            
+            <form class="auth-form" id="loginForm">
+                <div class="auth-input-group">
+                    <label for="loginEmail">Email Address</label>
+                    <input type="email" id="loginEmail" placeholder="your@email.com" required>
+                </div>
+                
+                <div class="auth-input-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                </div>
+                
+                <button type="submit" class="auth-btn">
+                    <i class="fas fa-sign-in-alt"></i> Log In
+                </button>
+                
+                <div class="auth-switch">
+                    <p>Don't have an account? <a id="showRegister">Register here</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Register Screen -->
+    <div id="registerScreen" class="auth-screen" style="display: none;">
+        <div class="auth-container">
+            <div class="auth-header">
+                <div class="auth-logo">
+                    <i class="fas fa-heartbeat"></i>
+                    <span>FitTrack</span>
+                </div>
+                <p class="auth-subtitle">Create your fitness account</p>
+            </div>
+            
+            <form class="auth-form" id="registerForm">
+                <div class="auth-input-group">
+                    <label for="registerName">Full Name</label>
+                    <input type="text" id="registerName" placeholder="John Doe" required>
+                </div>
+                
+                <div class="auth-input-group">
+                    <label for="registerEmail">Email Address</label>
+                    <input type="email" id="registerEmail" placeholder="your@email.com" required>
+                </div>
+                
+                <div class="auth-input-group">
+                    <label for="registerPassword">Password</label>
+                    <input type="password" id="registerPassword" placeholder="Create a password" required>
+                </div>
+                
+                <div class="auth-input-group">
+                    <label for="registerAge">Age</label>
+                    <input type="number" id="registerAge" placeholder="25" min="10" max="100" required>
+                </div>
+                
+                <div class="auth-input-group">
+                    <label for="registerGender">Gender</label>
+                    <select id="registerGender" required>
+                        <option value="">Select Gender</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="auth-input-group">
+                    <label for="registerHeight">Height (cm)</label>
+                    <input type="number" id="registerHeight" placeholder="175" min="100" max="250" required>
+                </div>
+                
+                <div class="auth-input-group">
+                    <label for="registerWeight">Weight (kg)</label>
+                    <input type="number" id="registerWeight" placeholder="70" min="30" max="300" required>
+                </div>
+                
+                <div class="auth-input-group">
+                    <label for="registerGoal">Fitness Goal</label>
+                    <select id="registerGoal" required>
+                        <option value="">Select Goal</option>
+                        <option value="weight_loss">Weight Loss</option>
+                        <option value="muscle_gain">Muscle Gain</option>
+                        <option value="maintenance">Maintenance</option>
+                        <option value="endurance">Endurance</option>
+                    </select>
+                </div>
+                
+                <div class="auth-input-group">
+                    <label for="registerActivity">Activity Level</label>
+                    <select id="registerActivity" required>
+                        <option value="">Select Activity Level</option>
+                        <option value="sedentary">Sedentary (little or no exercise)</option>
+                        <option value="light">Light (exercise 1-3 days/week)</option>
+                        <option value="moderate">Moderate (exercise 3-5 days/week)</option>
+                        <option value="active">Active (exercise 6-7 days/week)</option>
+                        <option value="very_active">Very Active (hard exercise daily)</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="auth-btn">
+                    <i class="fas fa-user-plus"></i> Create Account
+                </button>
+                
+                <div class="auth-switch">
+                    <p>Already have an account? <a id="showLogin">Log in here</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Main App (hidden until logged in) -->
+    <div id="mainApp" style="display: none;">
+        <header>
+            <div class="logo">
+                <i class="fas fa-heartbeat"></i>
+                <span>FitTrack</span>
+            </div>
+            <div class="header-actions">
+                <div class="date-display" id="currentDate">Monday, September 16, 2023</div>
+                <button class="logout-btn" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </header>
+        
+        <div class="profile-section" id="profileHeader">
+            <!-- Profile header will be dynamically added here -->
+        </div>
+        
+        <div class="nav-tabs">
+            <div class="tab active" data-tab="dashboard">
+                <i class="fas fa-home"></i>
+                <span>Dashboard</span>
+            </div>
+            <div class="tab" data-tab="food">
+                <i class="fas fa-utensils"></i>
+                <span>Food</span>
+            </div>
+            <div class="tab" data-tab="exercise">
+                <i class="fas fa-running"></i>
+                <span>Exercise</span>
+            </div>
+            <div class="tab" data-tab="water">
+                <i class="fas fa-tint"></i>
+                <span>Water</span>
+            </div>
+            <div class="tab" data-tab="profile">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </div>
+        </div>
+        
+        <!-- Dashboard Tab -->
+        <div id="dashboard" class="tab-content active">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Today's Calories</h2>
+                    <span class="calorie-total">1,850 / 2,000</span>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-label">
+                        <span>Calories Consumed</span>
+                        <span>92%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 92%;"></div>
+                    </div>
+                </div>
+                <div class="calories-display">
+                    <div class="calorie-item">
+                        <div class="calorie-value" id="calories-consumed">1,850</div>
+                        <div class="calorie-label">Consumed</div>
+                    </div>
+                    <div class="calorie-item">
+                        <div class="calorie-value" id="calories-burned">320</div>
+                        <div class="calorie-label">Burned</div>
+                    </div>
+                    <div class="calorie-item">
+                        <div class="calorie-value" id="calories-remaining">150</div>
+                        <div class="calorie-label">Remaining</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Water Intake</h2>
+                    <span id="water-total">6.5 / 8 glasses</span>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-label">
+                        <span>Daily Hydration</span>
+                        <span>81%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 81%;"></div>
+                    </div>
+                </div>
+                <div class="water-container" id="dashboard-water">
+                    <!-- Water glasses will be dynamically generated here -->
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Recent Activities</h2>
+                </div>
+                <div class="log-list" id="recent-activities">
+                    <!-- Recent activities will be dynamically added here -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- Food Log Tab - WITH ADDED NUTRI SCAN AI -->
+        <div id="food" class="tab-content">
+            <!-- Nutri Scan AI Section - ADDED -->
+            <div class="nutri-scan-section">
+                <div class="nutri-scan-header">
+                    <h2 class="nutri-scan-title">Nutri Scan AI</h2>
+                    <span class="ai-badge">
+                        <i class="fas fa-robot"></i> AI-Powered
+                    </span>
+                </div>
+                
+                <p style="margin-bottom: 15px; color: #666; font-size: 0.9rem;">
+                    Scan your food using AI to automatically detect and log nutrition information.
+                </p>
+                
+                <div class="scan-options">
+                    <div class="scan-option-btn" id="takePhotoBtn">
+                        <i class="fas fa-camera scan-option-icon"></i>
+                        <span class="scan-option-label">Take Photo</span>
+                        <span class="scan-option-desc">Use camera</span>
+                    </div>
+                    
+                    <div class="scan-option-btn" id="uploadPhotoBtn">
+                        <i class="fas fa-upload scan-option-icon"></i>
+                        <span class="scan-option-label">Upload Photo</span>
+                        <span class="scan-option-desc">From gallery</span>
+                    </div>
+                </div>
+                
+                <div class="scan-preview" id="scanPreview">
+                    <div class="scan-loading" id="scanLoading">
+                        <div class="loading-spinner"></div>
+                        <p>Analyzing your food...</p>
+                    </div>
+                    
+                    <i class="fas fa-camera"></i>
+                    <p>Tap to scan your food</p>
+                    <p style="font-size: 0.8rem; color: #888; margin-top: 5px;">or select an option above</p>
+                </div>
+                
+                <!-- Food Suggestions -->
+                <div class="food-suggestions" id="foodSuggestions">
+                    <!-- Food suggestions will be added by JavaScript -->
+                </div>
+                
+                <!-- Scan Results -->
+                <div class="scan-results" id="scanResults">
+                    <div class="scanned-food-name" id="scannedFoodName">Grilled Chicken Breast</div>
+                    <div class="scan-confidence" id="scanConfidence">94% confidence</div>
+                    
+                    <div class="nutrition-grid">
+                        <div class="nutrition-item">
+                            <div class="nutrition-value" id="scanCalories">165</div>
+                            <div class="nutrition-label">Calories</div>
+                        </div>
+                        <div class="nutrition-item">
+                            <div class="nutrition-value" id="scanProtein">31g</div>
+                            <div class="nutrition-label">Protein</div>
+                        </div>
+                        <div class="nutrition-item">
+                            <div class="nutrition-value" id="scanCarbs">0g</div>
+                            <div class="nutrition-label">Carbs</div>
+                        </div>
+                        <div class="nutrition-item">
+                            <div class="nutrition-value" id="scanFat">3.6g</div>
+                            <div class="nutrition-label">Fat</div>
+                        </div>
+                    </div>
+                    
+                    <div class="scan-actions">
+                        <button class="btn btn-add" id="addScannedFood">
+                            <i class="fas fa-plus"></i> Add to Food Log
+                        </button>
+                        <button class="btn" id="rescanFood">
+                            <i class="fas fa-redo"></i> Scan Again
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Original Food Log Card - UNCHANGED -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Log Food</h2>
+                </div>
+                <form class="log-form" id="food-form">
+                    <div class="form-group">
+                        <label for="food-name">Food Name</label>
+                        <input type="text" id="food-name" placeholder="e.g., Grilled Chicken" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="food-calories">Calories</label>
+                        <input type="number" id="food-calories" placeholder="e.g., 250" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="food-meal">Meal Type</label>
+                        <select id="food-meal">
+                            <option value="breakfast">Breakfast</option>
+                            <option value="lunch">Lunch</option>
+                            <option value="dinner">Dinner</option>
+                            <option value="snack">Snack</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-add">
+                        <i class="fas fa-plus"></i> Add Food
+                    </button>
+                </form>
+            </div>
+            
+            <!-- Original Food Log Card - UNCHANGED -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Today's Food Log</h2>
+                </div>
+                <div class="log-list" id="food-log">
+                    <!-- Food items will be dynamically added here -->
+                </div>
+                <div class="empty-state" id="empty-food">
+                    <i class="fas fa-utensils"></i>
+                    <p>No food logged today. Add your first meal!</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Exercise Log Tab -->
+        <div id="exercise" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Log Exercise</h2>
+                </div>
+                <form class="log-form" id="exercise-form">
+                    <div class="form-group">
+                        <label for="exercise-name">Exercise</label>
+                        <input type="text" id="exercise-name" placeholder="e.g., Running" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="exercise-duration">Duration (minutes)</label>
+                        <input type="number" id="exercise-duration" placeholder="e.g., 30" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="exercise-calories">Calories Burned</label>
+                        <input type="number" id="exercise-calories" placeholder="e.g., 250" required>
+                    </div>
+                    <button type="submit" class="btn btn-add">
+                        <i class="fas fa-plus"></i> Add Exercise
+                    </button>
+                </form>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Today's Exercises</h2>
+                </div>
+                <div class="log-list" id="exercise-log">
+                    <!-- Exercise items will be dynamically added here -->
+                </div>
+                <div class="empty-state" id="empty-exercise">
+                    <i class="fas fa-running"></i>
+                    <p>No exercises logged today. Add your first activity!</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Water Log Tab -->
+        <div id="water" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Water Intake Tracker</h2>
+                </div>
+                <p style="margin-bottom: 15px; color: #666;">Goal: <span id="water-goal">8</span> glasses (<span id="water-liters">2</span> liters) per day</p>
+                <div class="water-container" id="water-tracker">
+                    <!-- Water glasses will be dynamically generated here -->
+                </div>
+                <div style="margin-top: 20px; text-align: center;">
+                    <button class="btn" id="add-water">
+                        <i class="fas fa-tint"></i> Add 1 Glass (250ml)
+                    </button>
+                    <button class="btn btn-danger" id="reset-water" style="margin-top: 10px;">
+                        <i class="fas fa-redo"></i> Reset Water
+                    </button>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Today's Water Log</h2>
+                </div>
+                <div class="log-list" id="water-log">
+                    <!-- Water intake logs will be dynamically added here -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- Profile Tab -->
+        <div id="profile" class="tab-content">
+            <div class="profile-tab">
+                <div class="profile-section">
+                    <h3>Personal Information</h3>
+                    <div class="profile-field">
+                        <label>Full Name</label>
+                        <span id="profile-name">John Doe</span>
+                    </div>
+                    <div class="profile-field">
+                        <label>Email</label>
+                        <span id="profile-email">john.doe@example.com</span>
+                    </div>
+                    <div class="profile-field">
+                        <label>Age</label>
+                        <span id="profile-age">25</span>
+                    </div>
+                    <div class="profile-field">
+                        <label>Gender</label>
+                        <span id="profile-gender">Male</span>
+                    </div>
+                    <button class="btn edit-profile-btn" id="editPersonalBtn">
+                        <i class="fas fa-edit"></i> Edit Personal Info
+                    </button>
+                </div>
+                
+                <div class="profile-section">
+                    <h3>Fitness Profile</h3>
+                    <div class="profile-field">
+                        <label>Height</label>
+                        <span id="profile-height">175 cm</span>
+                    </div>
+                    <div class="profile-field">
+                        <label>Weight</label>
+                        <span id="profile-weight">70 kg</span>
+                    </div>
+                    <div class="profile-field">
+                        <label>BMI</label>
+                        <span id="profile-bmi">22.9</span>
+                    </div>
+                    <div class="profile-field">
+                        <label>Fitness Goal</label>
+                        <span id="profile-goal">Weight Loss</span>
+                    </div>
+                    <div class="profile-field">
+                        <label>Activity Level</label>
+                        <span id="profile-activity">Moderate</span>
+                    </div>
+                    <div class="profile-field">
+                        <label>Daily Calorie Target</label>
+                        <span id="profile-calories">2,000</span>
+                    </div>
+                    <button class="btn edit-profile-btn" id="editFitnessBtn">
+                        <i class="fas fa-edit"></i> Edit Fitness Profile
+                    </button>
+                </div>
+                
+                <div class="profile-section">
+                    <h3>Account Settings</h3>
+                    <button class="btn" style="margin-bottom: 10px;" id="changePasswordBtn">
+                        <i class="fas fa-key"></i> Change Password
+                    </button>
+                    <button class="btn btn-danger" id="deleteAccountBtn">
+                        <i class="fas fa-trash"></i> Delete Account
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <div class="quick-add">
+                <div class="quick-btn" data-quick="food">
+                    <i class="fas fa-utensils"></i>
+                </div>
+                <div class="quick-btn" data-quick="exercise">
+                    <i class="fas fa-running"></i>
+                </div>
+                <div class="quick-btn" data-quick="water">
+                    <i class="fas fa-tint"></i>
+                </div>
+            </div>
+        </footer>
+        
+        <!-- Camera Modal - ADDED FOR NUTRI SCAN -->
+        <div class="camera-modal" id="cameraModal">
+            <div class="camera-container">
+                <button class="close-camera" id="closeCamera">
+                    <i class="fas fa-times"></i>
+                </button>
+                <video class="camera-video" id="cameraVideo" autoplay></video>
+                <div class="camera-controls">
+                    <button class="camera-btn" id="capturePhoto">
+                        <i class="fas fa-camera"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // User management
+        let currentUser = null;
+        let users = JSON.parse(localStorage.getItem('fitTrackUsers')) || [];
+        
+        // User data storage
+        let foodLog = [];
+        let exerciseLog = [];
+        let waterLog = [];
+        
+        // Set current date
+        const now = new Date();
+        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById('currentDate').textContent = now.toLocaleDateString('en-US', options);
+        
+        // Switch between login and register screens
+        document.getElementById('showRegister').addEventListener('click', () => {
+            document.getElementById('loginScreen').style.display = 'none';
+            document.getElementById('registerScreen').style.display = 'flex';
+        });
+        
+        document.getElementById('showLogin').addEventListener('click', () => {
+            document.getElementById('registerScreen').style.display = 'none';
+            document.getElementById('loginScreen').style.display = 'flex';
+        });
+        
+        // Login form submission
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // Find user
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                // Successful login
+                currentUser = user;
+                loadUserData();
+                showMainApp();
+            } else {
+                alert('Invalid email or password. Please try again.');
+            }
+        });
+        
+        // Register form submission
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Check if user already exists
+            const email = document.getElementById('registerEmail').value;
+            const existingUser = users.find(u => u.email === email);
+            
+            if (existingUser) {
+                alert('An account with this email already exists. Please log in instead.');
+                return;
+            }
+            
+            // Calculate BMI
+            const height = document.getElementById('registerHeight').value;
+            const weight = document.getElementById('registerWeight').value;
+            const bmi = (weight / ((height/100) * (height/100))).toFixed(1);
+            
+            // Calculate daily calorie needs based on Mifflin-St Jeor Equation
+            const age = document.getElementById('registerAge').value;
+            const gender = document.getElementById('registerGender').value;
+            const activity = document.getElementById('registerActivity').value;
+            
+            let bmr;
+            if (gender === 'male') {
+                bmr = 10 * weight + 6.25 * height - 5 * age + 5;
+            } else {
+                bmr = 10 * weight + 6.25 * height - 5 * age - 161;
+            }
+            
+            // Activity multipliers
+            const activityMultipliers = {
+                sedentary: 1.2,
+                light: 1.375,
+                moderate: 1.55,
+                active: 1.725,
+                very_active: 1.9
+            };
+            
+            const dailyCalories = Math.round(bmr * activityMultipliers[activity]);
+            
+            // Create new user
+            const newUser = {
+                id: Date.now(),
+                name: document.getElementById('registerName').value,
+                email: email,
+                password: document.getElementById('registerPassword').value,
+                age: age,
+                gender: gender,
+                height: height,
+                weight: weight,
+                bmi: bmi,
+                goal: document.getElementById('registerGoal').value,
+                activity: activity,
+                dailyCalories: dailyCalories,
+                joinDate: new Date().toISOString()
+            };
+            
+            users.push(newUser);
+            localStorage.setItem('fitTrackUsers', JSON.stringify(users));
+            
+            currentUser = newUser;
+            initializeUserData();
+            showMainApp();
+            
+            alert('Account created successfully! Welcome to FitTrack.');
+        });
+        
+        // Logout
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            if (confirm('Are you sure you want to log out?')) {
+                currentUser = null;
+                showLoginScreen();
+            }
+        });
+        
+        // Show main app after login
+        function showMainApp() {
+            document.getElementById('loginScreen').style.display = 'none';
+            document.getElementById('registerScreen').style.display = 'none';
+            document.getElementById('mainApp').style.display = 'block';
+            
+            // Update profile header
+            updateProfileHeader();
+            // Update profile tab
+            updateProfileTab();
+            // Initialize app
+            initApp();
+        }
+        
+        // Show login screen
+        function showLoginScreen() {
+            document.getElementById('mainApp').style.display = 'none';
+            document.getElementById('loginScreen').style.display = 'flex';
+            document.getElementById('registerScreen').style.display = 'none';
+            
+            // Clear login form
+            document.getElementById('loginForm').reset();
+        }
+        
+        // Load user data
+        function loadUserData() {
+            const userData = JSON.parse(localStorage.getItem(`fitTrackData_${currentUser.id}`)) || {
+                foodLog: [],
+                exerciseLog: [],
+                waterLog: []
+            };
+            
+            foodLog = userData.foodLog || [];
+            exerciseLog = userData.exerciseLog || [];
+            waterLog = userData.waterLog || [];
+        }
+        
+        // Initialize user data (for new users)
+        function initializeUserData() {
+            foodLog = [];
+            exerciseLog = [];
+            waterLog = [];
+            
+            saveUserData();
+        }
+        
+        // Save user data
+        function saveUserData() {
+            const userData = {
+                foodLog,
+                exerciseLog,
+                waterLog
+            };
+            
+            localStorage.setItem(`fitTrackData_${currentUser.id}`, JSON.stringify(userData));
+        }
+        
+        // Update profile header
+        function updateProfileHeader() {
+            const profileHeader = document.getElementById('profileHeader');
+            const firstName = currentUser.name.split(' ')[0];
+            const initials = currentUser.name.split(' ').map(n => n[0]).join('').toUpperCase();
+            
+            // Calculate streak (simulated)
+            const streak = Math.floor(Math.random() * 30) + 1;
+            
+            profileHeader.innerHTML = `
+                <div class="profile-header">
+                    <div class="profile-avatar">${initials}</div>
+                    <div class="profile-info">
+                        <h3>Hello, ${firstName}!</h3>
+                        <p>${currentUser.goal.replace('_', ' ')} • ${currentUser.dailyCalories} daily calories</p>
+                    </div>
+                </div>
+                <div class="profile-stats">
+                    <div class="profile-stat">
+                        <div class="profile-stat-value">${streak}</div>
+                        <div class="profile-stat-label">Day Streak</div>
+                    </div>
+                    <div class="profile-stat">
+                        <div class="profile-stat-value">${currentUser.weight}</div>
+                        <div class="profile-stat-label">Current Weight</div>
+                    </div>
+                    <div class="profile-stat">
+                        <div class="profile-stat-value">${currentUser.bmi}</div>
+                        <div class="profile-stat-label">BMI</div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        // Update profile tab
+        function updateProfileTab() {
+            document.getElementById('profile-name').textContent = currentUser.name;
+            document.getElementById('profile-email').textContent = currentUser.email;
+            document.getElementById('profile-age').textContent = currentUser.age;
+            document.getElementById('profile-gender').textContent = currentUser.gender.charAt(0).toUpperCase() + currentUser.gender.slice(1);
+            document.getElementById('profile-height').textContent = `${currentUser.height} cm`;
+            document.getElementById('profile-weight').textContent = `${currentUser.weight} kg`;
+            document.getElementById('profile-bmi').textContent = currentUser.bmi;
+            document.getElementById('profile-goal').textContent = currentUser.goal.replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase());
+            document.getElementById('profile-activity').textContent = currentUser.activity.replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase());
+            document.getElementById('profile-calories').textContent = currentUser.dailyCalories.toLocaleString();
+            
+            // Update water goal based on weight
+            const waterGoal = Math.max(8, Math.round(currentUser.weight / 10));
+            document.getElementById('water-goal').textContent = waterGoal;
+            document.getElementById('water-liters').textContent = (waterGoal * 0.25).toFixed(1);
+        }
+        
+        // Tab switching functionality
+        const tabs = document.querySelectorAll('.tab');
+        const tabContents = document.querySelectorAll('.tab-content');
+        
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const tabId = tab.getAttribute('data-tab');
+                
+                // Update active tab
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                // Show active tab content
+                tabContents.forEach(content => content.classList.remove('active'));
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+        
+        // Quick add buttons
+        const quickBtns = document.querySelectorAll('.quick-btn');
+        quickBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const tab = btn.getAttribute('data-quick');
+                
+                // Switch to the corresponding tab
+                tabs.forEach(t => t.classList.remove('active'));
+                document.querySelector(`.tab[data-tab="${tab}"]`).classList.add('active');
+                
+                tabContents.forEach(content => content.classList.remove('active'));
+                document.getElementById(tab).classList.add('active');
+            });
+        });
+        
+        // Calculate totals
+        function calculateTotals() {
+            // Food calories
+            const totalFoodCalories = foodLog.reduce((total, item) => total + item.calories, 0);
+            
+            // Exercise calories
+            const totalExerciseCalories = exerciseLog.reduce((total, item) => total + item.calories, 0);
+            
+            // Water intake
+            const totalWater = waterLog.reduce((total, item) => total + item.amount, 0);
+            
+            // Update dashboard
+            document.getElementById('calories-consumed').textContent = totalFoodCalories;
+            document.getElementById('calories-burned').textContent = totalExerciseCalories;
+            
+            const remaining = currentUser.dailyCalories - totalFoodCalories + totalExerciseCalories;
+            document.getElementById('calories-remaining').textContent = Math.max(0, remaining);
+            
+            // Update progress bar
+            const consumedPercentage = Math.min(100, (totalFoodCalories / currentUser.dailyCalories) * 100);
+            document.querySelector('#dashboard .progress-fill').style.width = `${consumedPercentage}%`;
+            document.querySelector('#dashboard .progress-label span:last-child').textContent = `${Math.round(consumedPercentage)}%`;
+            document.querySelector('#dashboard .calorie-total').textContent = `${totalFoodCalories} / ${currentUser.dailyCalories.toLocaleString()}`;
+            
+            // Update water
+            const waterGoal = Math.max(8, Math.round(currentUser.weight / 10));
+            document.getElementById('water-total').textContent = `${totalWater} / ${waterGoal} glasses`;
+            const waterPercentage = Math.min(100, (totalWater / waterGoal) * 100);
+            
+            // Update dashboard water glasses
+            updateDashboardWater(totalWater, waterGoal);
+            
+            // Update summary
+            document.getElementById('total-calories').textContent = totalFoodCalories;
+            document.getElementById('total-burned').textContent = totalExerciseCalories;
+            document.getElementById('net-calories').textContent = totalFoodCalories - totalExerciseCalories;
+            document.getElementById('total-water').textContent = totalWater;
+            
+            // Update recent activities
+            updateRecentActivities();
+            
+            // Save user data
+            saveUserData();
+        }
+        
+        // Update dashboard water display
+        function updateDashboardWater(totalWater, waterGoal) {
+            const container = document.getElementById('dashboard-water');
+            container.innerHTML = '';
+            
+            const glassesToShow = Math.min(waterGoal, 8);
+            
+            for (let i = 0; i < glassesToShow; i++) {
+                const glass = document.createElement('div');
+                glass.className = 'water-glass';
+                glass.style.width = `${350 / glassesToShow}px`;
+                
+                const fill = document.createElement('div');
+                fill.className = 'water-fill';
+                
+                const glassWater = waterLog[i]?.amount || 0;
+                fill.style.height = `${(glassWater / 0.5) * 100}%`;
+                
+                glass.appendChild(fill);
+                container.appendChild(glass);
+            }
+        }
+        
+        // Initialize water tracker
+        function initWaterTracker() {
+            const waterTracker = document.getElementById('water-tracker');
+            waterTracker.innerHTML = '';
+            
+            const waterGoal = Math.max(8, Math.round(currentUser.weight / 10));
+            const glassesToShow = Math.min(waterGoal, 12);
+            
+            for (let i = 0; i < glassesToShow; i++) {
+                const glass = document.createElement('div');
+                glass.className = 'water-glass';
+                glass.style.width = `${Math.min(50, 400 / glassesToShow)}px`;
+                glass.setAttribute('data-amount', '0.5');
+                glass.setAttribute('data-index', i);
+                
+                const fill = document.createElement('div');
+                fill.className = 'water-fill';
+                
+                const glassWater = waterLog[i]?.amount || 0;
+                fill.style.height = `${(glassWater / 0.5) * 100}%`;
+                
+                glass.appendChild(fill);
+                
+                // Add click event to toggle water glass
+                glass.addEventListener('click', () => {
+                    const index = parseInt(glass.getAttribute('data-index'));
+                    toggleWaterGlass(index);
+                });
+                
+                waterTracker.appendChild(glass);
+            }
+            
+            // Update water log list
+            updateWaterLog();
+        }
+        
+        // Toggle water glass
+        function toggleWaterGlass(index) {
+            const currentTime = new Date();
+            const timeString = currentTime.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+            
+            if (waterLog[index]) {
+                // Remove this glass
+                waterLog.splice(index, 1);
+            } else {
+                // Add this glass
+                waterLog[index] = { id: Date.now(), amount: 0.5, time: timeString };
+            }
+            
+            initWaterTracker();
+            calculateTotals();
+        }
+        
+        // Add water button
+        document.getElementById('add-water').addEventListener('click', () => {
+            const currentTime = new Date();
+            const timeString = currentTime.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+            
+            // Find first empty glass
+            let added = false;
+            const waterGoal = Math.max(8, Math.round(currentUser.weight / 10));
+            
+            for (let i = 0; i < waterGoal; i++) {
+                if (!waterLog[i]) {
+                    waterLog[i] = { id: Date.now(), amount: 0.5, time: timeString };
+                    added = true;
+                    break;
+                }
+            }
+            
+            // If all glasses are full, add to the end
+            if (!added) {
+                waterLog.push({ id: Date.now(), amount: 0.5, time: timeString });
+            }
+            
+            initWaterTracker();
+            calculateTotals();
+        });
+        
+        // Reset water button
+        document.getElementById('reset-water').addEventListener('click', () => {
+            if (confirm("Are you sure you want to reset your water intake for today?")) {
+                waterLog = [];
+                initWaterTracker();
+                calculateTotals();
+            }
+        });
+        
+        // Update water log list
+        function updateWaterLog() {
+            const waterLogContainer = document.getElementById('water-log');
+            waterLogContainer.innerHTML = '';
+            
+            if (waterLog.length === 0) {
+                waterLogContainer.innerHTML = '<div class="empty-state"><i class="fas fa-tint"></i><p>No water logged today. Drink up!</p></div>';
+                return;
+            }
+            
+            waterLog.forEach((item, index) => {
+                if (!item) return;
+                
+                const logItem = document.createElement('div');
+                logItem.className = 'log-item';
+                logItem.innerHTML = `
+                    <div class="log-info">
+                        <div class="log-name">Glass of Water</div>
+                        <div class="log-details">
+                            <span>${item.time}</span>
+                            <span class="log-calories">+ 250ml</span>
+                        </div>
+                    </div>
+                    <div class="log-actions">
+                        <button class="icon-btn delete-btn" data-index="${index}">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+                
+                waterLogContainer.appendChild(logItem);
+            });
+            
+            // Add event listeners to delete buttons
+            document.querySelectorAll('#water-log .delete-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    waterLog.splice(index, 1);
+                    initWaterTracker();
+                    calculateTotals();
+                });
+            });
+        }
+        
+        // Update food log display
+        function updateFoodLog() {
+            const foodLogContainer = document.getElementById('food-log');
+            const emptyFood = document.getElementById('empty-food');
+            
+            if (foodLog.length === 0) {
+                emptyFood.style.display = 'block';
+                foodLogContainer.innerHTML = '';
+                return;
+            }
+            
+            emptyFood.style.display = 'none';
+            foodLogContainer.innerHTML = '';
+            
+            foodLog.forEach(item => {
+                let aiBadge = '';
+                if (item.scanned) {
+                    aiBadge = '<span class="ai-scanned-badge"><i class="fas fa-robot"></i> AI</span>';
+                }
+                
+                const logItem = document.createElement('div');
+                logItem.className = 'log-item';
+                logItem.innerHTML = `
+                    <div class="log-info">
+                        <div class="log-name">
+                            ${item.name}
+                            ${aiBadge}
+                        </div>
+                        <div class="log-details">
+                            <span>${item.meal.charAt(0).toUpperCase() + item.meal.slice(1)} • ${item.time}</span>
+                            <span class="log-calories">+ ${item.calories} cal</span>
+                        </div>
+                    </div>
+                    <div class="log-actions">
+                        <button class="icon-btn delete-btn" data-id="${item.id}">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+                
+                foodLogContainer.appendChild(logItem);
+            });
+            
+            // Add event listeners to delete buttons
+            document.querySelectorAll('#food-log .delete-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = parseInt(this.getAttribute('data-id'));
+                    foodLog = foodLog.filter(item => item.id !== id);
+                    updateFoodLog();
+                    calculateTotals();
+                });
+            });
+        }
+        
+        // Update exercise log display
+        function updateExerciseLog() {
+            const exerciseLogContainer = document.getElementById('exercise-log');
+            const emptyExercise = document.getElementById('empty-exercise');
+            
+            if (exerciseLog.length === 0) {
+                emptyExercise.style.display = 'block';
+                exerciseLogContainer.innerHTML = '';
+                return;
+            }
+            
+            emptyExercise.style.display = 'none';
+            exerciseLogContainer.innerHTML = '';
+            
+            exerciseLog.forEach(item => {
+                const logItem = document.createElement('div');
+                logItem.className = 'log-item';
+                logItem.innerHTML = `
+                    <div class="log-info">
+                        <div class="log-name">${item.name}</div>
+                        <div class="log-details">
+                            <span>${item.duration} mins • ${item.time}</span>
+                            <span class="log-calories">- ${item.calories} cal</span>
+                        </div>
+                    </div>
+                    <div class="log-actions">
+                        <button class="icon-btn delete-btn" data-id="${item.id}">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+                
+                exerciseLogContainer.appendChild(logItem);
+            });
+            
+            // Add event listeners to delete buttons
+            document.querySelectorAll('#exercise-log .delete-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = parseInt(this.getAttribute('data-id'));
+                    exerciseLog = exerciseLog.filter(item => item.id !== id);
+                    updateExerciseLog();
+                    calculateTotals();
+                });
+            });
+        }
+        
+        // Update recent activities
+        function updateRecentActivities() {
+            const recentActivities = document.getElementById('recent-activities');
+            recentActivities.innerHTML = '';
+            
+            // Combine and sort food and exercise logs by time (simulated)
+            const allActivities = [
+                ...foodLog.map(item => ({ ...item, type: 'food' })),
+                ...exerciseLog.map(item => ({ ...item, type: 'exercise' }))
+            ];
+            
+            // Sort by time (for demo, we'll use the order they were added)
+            allActivities.sort((a, b) => b.id - a.id);
+            
+            // Show only the 3 most recent activities
+            const recent = allActivities.slice(0, 3);
+            
+            if (recent.length === 0) {
+                recentActivities.innerHTML = '<div class="empty-state"><i class="fas fa-history"></i><p>No recent activities</p></div>';
+                return;
+            }
+            
+            recent.forEach(item => {
+                const logItem = document.createElement('div');
+                logItem.className = 'log-item';
+                
+                let aiBadge = '';
+                if (item.scanned) {
+                    aiBadge = '<span class="ai-scanned-badge"><i class="fas fa-robot"></i> AI</span>';
+                }
+                
+                if (item.type === 'food') {
+                    logItem.innerHTML = `
+                        <div class="log-info">
+                            <div class="log-name">
+                                ${item.name}
+                                ${aiBadge}
+                            </div>
+                            <div class="log-details">
+                                <span>${item.meal.charAt(0).toUpperCase() + item.meal.slice(1)}</span>
+                                <span class="log-calories">+ ${item.calories} cal</span>
+                            </div>
+                        </div>
+                        <div class="log-actions">
+                            <button class="icon-btn edit-btn"><i class="fas fa-edit"></i></button>
+                        </div>
+                    `;
+                } else {
+                    logItem.innerHTML = `
+                        <div class="log-info">
+                            <div class="log-name">${item.name}</div>
+                            <div class="log-details">
+                                <span>${item.duration} mins</span>
+                                <span class="log-calories">- ${item.calories} cal</span>
+                            </div>
+                        </div>
+                        <div class="log-actions">
+                            <button class="icon-btn edit-btn"><i class="fas fa-edit"></i></button>
+                        </div>
+                    `;
+                }
+                
+                recentActivities.appendChild(logItem);
+            });
+        }
+        
+        // Food form submission
+        document.getElementById('food-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('food-name').value;
+            const calories = parseInt(document.getElementById('food-calories').value);
+            const meal = document.getElementById('food-meal').value;
+            
+            const currentTime = new Date();
+            const timeString = currentTime.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+            
+            const newFood = {
+                id: Date.now(),
+                name,
+                calories,
+                meal,
+                time: timeString,
+                scanned: false
+            };
+            
+            foodLog.push(newFood);
+            
+            // Reset form
+            this.reset();
+            
+            // Update displays
+            updateFoodLog();
+            calculateTotals();
+            
+            // Show success message
+            alert(`${name} added to your food log!`);
+        });
+        
+        // Exercise form submission
+        document.getElementById('exercise-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('exercise-name').value;
+            const duration = parseInt(document.getElementById('exercise-duration').value);
+            const calories = parseInt(document.getElementById('exercise-calories').value);
+            
+            const currentTime = new Date();
+            const timeString = currentTime.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+            
+            const newExercise = {
+                id: Date.now(),
+                name,
+                duration,
+                calories,
+                time: timeString
+            };
+            
+            exerciseLog.push(newExercise);
+            
+            // Reset form
+            this.reset();
+            
+            // Update displays
+            updateExerciseLog();
+            calculateTotals();
+            
+            // Show success message
+            alert(`${name} added to your exercise log!`);
+        });
+        
+        // Profile edit buttons
+        document.getElementById('editPersonalBtn').addEventListener('click', () => {
+            alert('Personal information editing would be implemented here with a form overlay.');
+        });
+        
+        document.getElementById('editFitnessBtn').addEventListener('click', () => {
+            alert('Fitness profile editing would be implemented here with a form overlay.');
+        });
+        
+        document.getElementById('changePasswordBtn').addEventListener('click', () => {
+            const newPassword = prompt('Enter your new password:');
+            if (newPassword && newPassword.length >= 6) {
+                currentUser.password = newPassword;
+                // Update in users array
+                const userIndex = users.findIndex(u => u.id === currentUser.id);
+                if (userIndex !== -1) {
+                    users[userIndex] = currentUser;
+                    localStorage.setItem('fitTrackUsers', JSON.stringify(users));
+                }
+                alert('Password changed successfully!');
+            } else if (newPassword) {
+                alert('Password must be at least 6 characters long.');
+            }
+        });
+        
+        document.getElementById('deleteAccountBtn').addEventListener('click', () => {
+            if (confirm('Are you sure you want to delete your account? This action cannot be undone.')) {
+                // Remove user from users array
+                users = users.filter(u => u.id !== currentUser.id);
+                localStorage.setItem('fitTrackUsers', JSON.stringify(users));
+                
+                // Remove user data
+                localStorage.removeItem(`fitTrackData_${currentUser.id}`);
+                
+                // Log out
+                currentUser = null;
+                showLoginScreen();
+                alert('Account deleted successfully.');
+            }
+        });
+        
+        // NUTRI SCAN AI FUNCTIONALITY - ADDED
+        const foodDatabase = [
+            { name: "Grilled Chicken Breast", calories: 165, protein: 31, carbs: 0, fat: 3.6, icon: "fa-drumstick-bite" },
+            { name: "Avocado", calories: 160, protein: 2, carbs: 9, fat: 15, icon: "fa-leaf" },
+            { name: "Brown Rice", calories: 112, protein: 2.6, carbs: 23, fat: 0.9, icon: "fa-seedling" },
+            { name: "Salad Bowl", calories: 120, protein: 5, carbs: 15, fat: 6, icon: "fa-leaf" },
+            { name: "Protein Shake", calories: 180, protein: 30, carbs: 10, fat: 2, icon: "fa-blender" },
+            { name: "Apple", calories: 95, protein: 0.5, carbs: 25, fat: 0.3, icon: "fa-apple-alt" },
+            { name: "Eggs (2 whole)", calories: 143, protein: 13, carbs: 1, fat: 10, icon: "fa-egg" },
+            { name: "Greek Yogurt", calories: 100, protein: 18, carbs: 6, fat: 0.4, icon: "fa-mortar-pestle" }
+        ];
+        
+        let scannedFoodData = null;
+        let cameraStream = null;
+        
+        // Initialize Nutri Scan AI
+        function initNutriScanAI() {
+            // Populate food suggestions
+            populateFoodSuggestions();
+            
+            // Event listeners for scan options
+            document.getElementById('takePhotoBtn').addEventListener('click', openCamera);
+            document.getElementById('uploadPhotoBtn').addEventListener('click', openFilePicker);
+            document.getElementById('scanPreview').addEventListener('click', openFilePicker);
+            document.getElementById('closeCamera').addEventListener('click', closeCamera);
+            document.getElementById('capturePhoto').addEventListener('click', capturePhoto);
+            document.getElementById('addScannedFood').addEventListener('click', addScannedFoodToLog);
+            document.getElementById('rescanFood').addEventListener('click', resetScan);
+            
+            // Setup file upload
+            setupFileUpload();
+        }
+        
+        // Populate food suggestions
+        function populateFoodSuggestions() {
+            const container = document.getElementById('foodSuggestions');
+            container.innerHTML = '';
+            
+            foodDatabase.forEach((food, index) => {
+                const suggestion = document.createElement('div');
+                suggestion.className = 'food-suggestion';
+                suggestion.setAttribute('data-index', index);
+                suggestion.innerHTML = `
+                    <i class="fas ${food.icon} suggestion-icon"></i>
+                    <div class="suggestion-name">${food.name}</div>
+                    <div class="suggestion-calories">${food.calories} cal</div>
+                `;
+                
+                suggestion.addEventListener('click', () => {
+                    simulateFoodRecognition(food);
+                });
+                
+                container.appendChild(suggestion);
+            });
+        }
+        
+        // Open camera
+        async function openCamera() {
+            try {
+                cameraStream = await navigator.mediaDevices.getUserMedia({ 
+                    video: { facingMode: 'environment' } 
+                });
+                const video = document.getElementById('cameraVideo');
+                video.srcObject = cameraStream;
+                document.getElementById('cameraModal').classList.add('active');
+            } catch (err) {
+                console.error("Camera error:", err);
+                alert("Unable to access camera. Please check permissions.");
+            }
+        }
+        
+        // Close camera
+        function closeCamera() {
+            if (cameraStream) {
+                cameraStream.getTracks().forEach(track => track.stop());
+                cameraStream = null;
+            }
+            document.getElementById('cameraModal').classList.remove('active');
+        }
+        
+        // Capture photo
+        function capturePhoto() {
+            const video = document.getElementById('cameraVideo');
+            const canvas = document.createElement('canvas');
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+            
+            closeCamera();
+            
+            // Show captured image
+            const preview = document.getElementById('scanPreview');
+            preview.innerHTML = '';
+            const img = document.createElement('img');
+            img.src = canvas.toDataURL('image/jpeg');
+            preview.appendChild(img);
+            
+            // Simulate AI analysis
+            simulateFoodScan();
+        }
+        
+        // Open file picker
+        function openFilePicker() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'image/*';
+            input.onchange = (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = (event) => {
+                        const preview = document.getElementById('scanPreview');
+                        preview.innerHTML = '';
+                        const img = document.createElement('img');
+                        img.src = event.target.result;
+                        preview.appendChild(img);
+                        
+                        simulateFoodScan();
+                    };
+                    reader.readAsDataURL(file);
+                }
+            };
+            input.click();
+        }
+        
+        // Setup file upload via drag & drop
+        function setupFileUpload() {
+            const preview = document.getElementById('scanPreview');
+            
+            preview.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                preview.style.borderColor = 'var(--primary)';
+                preview.style.background = '#f0f7ff';
+            });
+            
+            preview.addEventListener('dragleave', () => {
+                preview.style.borderColor = '#ddd';
+                preview.style.background = '#f8f9fa';
+            });
+            
+            preview.addEventListener('drop', (e) => {
+                e.preventDefault();
+                preview.style.borderColor = '#ddd';
+                preview.style.background = '#f8f9fa';
+                
+                const files = e.dataTransfer.files;
+                if (files.length > 0) {
+                    const file = files[0];
+                    if (file.type.startsWith('image/')) {
+                        const reader = new FileReader();
+                        reader.onload = function(event) {
+                            preview.innerHTML = '';
+                            const img = document.createElement('img');
+                            img.src = event.target.result;
+                            preview.appendChild(img);
+                            
+                            simulateFoodScan();
+                        };
+                        reader.readAsDataURL(file);
+                    }
+                }
+            });
+        }
+        
+        // Simulate food scan
+        function simulateFoodScan() {
+            const loading = document.getElementById('scanLoading');
+            const results = document.getElementById('scanResults');
+            
+            loading.classList.add('active');
+            
+            setTimeout(() => {
+                const randomFood = foodDatabase[Math.floor(Math.random() * foodDatabase.length)];
+                updateScanResults(randomFood);
+                
+                loading.classList.remove('active');
+                results.classList.add('active');
+                results.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 1500);
+        }
+        
+        // Simulate food recognition for suggestions
+        function simulateFoodRecognition(food) {
+            const preview = document.getElementById('scanPreview');
+            const loading = document.getElementById('scanLoading');
+            const results = document.getElementById('scanResults');
+            
+            preview.innerHTML = `
+                <div style="font-size: 3rem; color: var(--primary);">
+                    <i class="fas ${food.icon}"></i>
+                </div>
+                <p>${food.name}</p>
+            `;
+            
+            loading.classList.add('active');
+            
+            setTimeout(() => {
+                updateScanResults(food);
+                loading.classList.remove('active');
+                results.classList.add('active');
+                results.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 800);
+        }
+        
+        // Update scan results
+        function updateScanResults(food) {
+            scannedFoodData = food;
+            
+            document.getElementById('scannedFoodName').textContent = food.name;
+            document.getElementById('scanConfidence').textContent = `${Math.floor(Math.random() * 15) + 85}% confidence`;
+            document.getElementById('scanCalories').textContent = food.calories;
+            document.getElementById('scanProtein').textContent = `${food.protein}g`;
+            document.getElementById('scanCarbs').textContent = `${food.carbs}g`;
+            document.getElementById('scanFat').textContent = `${food.fat}g`;
+        }
+        
+        // Add scanned food to log
+        function addScannedFoodToLog() {
+            if (!scannedFoodData) return;
+            
+            const currentTime = new Date();
+            const timeString = currentTime.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+            
+            const newFood = {
+                id: Date.now(),
+                name: scannedFoodData.name,
+                calories: scannedFoodData.calories,
+                meal: 'lunch',
+                time: timeString,
+                scanned: true
+            };
+            
+            foodLog.push(newFood);
+            
+            updateFoodLog();
+            calculateTotals();
+            
+            resetScan();
+            
+            alert(`${newFood.name} added to your food log via Nutri Scan AI!`);
+        }
+        
+        // Reset scan
+        function resetScan() {
+            document.getElementById('scanResults').classList.remove('active');
+            document.getElementById('scanPreview').innerHTML = `
+                <i class="fas fa-camera"></i>
+                <p>Tap to scan your food</p>
+                <p style="font-size: 0.8rem; color: #888; margin-top: 5px;">or select an option above</p>
+            `;
+            scannedFoodData = null;
+        }
+        
+        // Initialize the app
+        function initApp() {
+            updateFoodLog();
+            updateExerciseLog();
+            initWaterTracker();
+            calculateTotals();
+            initNutriScanAI(); // Initialize Nutri Scan AI
+        }
+        
+        // Check if user is already logged in
+        function checkLoggedIn() {
+            const loggedInUserId = localStorage.getItem('fitTrackLoggedIn');
+            if (loggedInUserId) {
+                const user = users.find(u => u.id === parseInt(loggedInUserId));
+                if (user) {
+                    currentUser = user;
+                    loadUserData();
+                    showMainApp();
+                }
+            }
+        }
+        
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', checkLoggedIn);
+    </script>
+</body>
+</html>
